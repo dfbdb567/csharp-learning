@@ -98,12 +98,12 @@ while (IsNoEnd)
                 Console.WriteLine($"Выполнено: {todo.CountDone} из {todo.Count}");
             }
             break;
-        case "8":
-            Console.WriteLine("Название: ");
+       case "8":
+            Console.Write("Название: ");
             var title8 = Console.ReadLine() ?? "";
-            todo.RemoveByTitle(title8);
+            Console.WriteLine(todo.RemoveByTitle(title8) ? "Удалено" : "Нет такой задачи");
             break;
-
+        
         case "0":
             IsNoEnd = false;
             break;

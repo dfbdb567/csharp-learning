@@ -71,7 +71,7 @@ namespace ToDoItems
         public bool RemoveByTitle(string title)
 {
     int removed = items.RemoveAll(t =>
-        string.Equals(t.Item, (title.Trim()).ToLower()));
+        string.Equals((t.Item.Trim()).ToLower(), (title.Trim()).ToLower()));
 
     if (removed == 0)
     {
