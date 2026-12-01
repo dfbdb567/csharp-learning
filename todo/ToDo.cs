@@ -20,5 +20,6 @@ namespace ToDoItems
             string statMark = IsDone ? "x" : "";
             return $"[{statMark}] {Item}";
         }
+        
     }
 }

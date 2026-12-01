@@ -5,7 +5,11 @@ bool IsNoEnd = true;
 
 while (IsNoEnd)
 {
-    Console.Write("Чего желаете!? \n 1 - добавить \n 2 - показать \n 3 - удалить\n 4 - отметить выполненой\n 0 - выход \n Ваш выбор: ");
+    Console.Write("Чего желаете!? \n 1 - добавить \n 2 - показать "+
+    "\n 3 - удалить\n 4 - отметить выполненой"+
+    "\n 5 - только невыполненные \n 6 - показать срочные"+
+    "\n 7 - соритровать по алфавиту  \n 8 - удалить по названию \n"+
+     "0 - выход \n Ваш выбор: ");
     var choice = Console.ReadLine();
 
     switch (choice)
@@ -35,10 +39,8 @@ while (IsNoEnd)
             }
             else
             {
-                for (int i = 0; i < todo.Count; i++)
-                {
-                    Console.WriteLine($"{i + 1}. {todo.GetAt(i).Describe()}");
-                }
+                PrintList(todo.GetAll());
+                Console.WriteLine($"Выполнено: {todo.CountDone} из {todo.Count}");
             }
 
             break;
@@ -65,6 +67,43 @@ while (IsNoEnd)
             Console.WriteLine(todo.ToggleDone(num) ? "Отмечено" : "Нет такой задачи");
             break;
 
+        case "5":
+            if ((todo.GetPending()).Count == 0)
+            {
+                Console.WriteLine("Нет невыполненых");
+            }
+            else
+            {
+                PrintList(todo.GetPending());
+            }
+            break;
+        case "6":
+            if ((todo.GetUrgent()).Count == 0)
+            {
+                Console.WriteLine("Нет срочных");
+            }
+            else
+            {
+                PrintList(todo.GetUrgent());
+            }
+            break;
+        case "7":
+             if (todo.Count == 0)
+            {
+                Console.WriteLine("Список пуст");
+            }
+            else
+            {
+                PrintList(todo.GetSortedByTitle());
+                Console.WriteLine($"Выполнено: {todo.CountDone} из {todo.Count}");
+            }
+            break;
+        case "8":
+            Console.WriteLine("Название: ");
+            var title8 = Console.ReadLine() ?? "";
+            todo.RemoveByTitle(title8);
+            break;
+
         case "0":
             IsNoEnd = false;
             break;
@@ -73,4 +112,11 @@ while (IsNoEnd)
             Console.WriteLine("Неверный ввод");
             break;
     }
+
+}
+void PrintList(IReadOnlyList<ToDo> list)
+{
+    if (list.Count == 0) { Console.WriteLine("Список пуст"); return; }
+    for (int i = 0; i < list.Count; i++)
+        Console.WriteLine($"{i + 1}. {list[i].Describe()}");
 }

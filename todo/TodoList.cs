@@ -1,3 +1,4 @@
+using Microsoft.VisualBasic;
 using UTI;
 
 namespace ToDoItems
@@ -7,6 +8,7 @@ namespace ToDoItems
         private readonly List<ToDo> items = new();
 
         public int Count => items.Count;
+        public int CountDone => (items.Where(items=>items.IsDone)).Count();
 
         public void AddItem(string title, bool isUrgent)
         {
@@ -45,6 +47,44 @@ namespace ToDoItems
         public ToDo GetAt(int index)
         {
             return items[index];
+        }
+
+        public IReadOnlyList<ToDo> GetPending()
+        {
+            return items.Where(t => !t.IsDone).ToList();
+        }
+
+        public IReadOnlyList<ToDo> GetUrgent()
+        {
+            return items.Where(t => t is UrgentTodoItem).ToList();
+        }
+
+        public IReadOnlyList<string> GetTitles()
+        {
+            return items.Select(t=>t.Item).ToList();
+        }
+
+       public IReadOnlyList<ToDo> GetSortedByTitle()
+        {
+            return items.OrderBy(t=>t.Item).ToList();
+        }
+        public bool RemoveByTitle(string title)
+{
+    int removed = items.RemoveAll(t =>
+        string.Equals(t.Item, (title.Trim()).ToLower()));
+
+    if (removed == 0)
+    {
+        Console.WriteLine("Нет такого элемента");
+        return false;
+    }
+
+    Console.WriteLine($"Удалено: {removed}");
+    return true;
+}
+       public IReadOnlyList<ToDo> GetAll()
+        {
+            return items.Select(t => t ).ToList();
         }
     }
 }
