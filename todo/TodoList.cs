@@ -1,4 +1,3 @@
-using Microsoft.VisualBasic;
 using UTI;
 
 namespace ToDoItems
@@ -69,19 +68,18 @@ namespace ToDoItems
             return items.OrderBy(t=>t.Item).ToList();
         }
         public bool RemoveByTitle(string title)
-{
-    int removed = items.RemoveAll(t =>
-        string.Equals((t.Item.Trim()).ToLower(), (title.Trim()).ToLower()));
+        {
+            var found = items.FirstOrDefault(t =>
+                string.Equals(t.Item.Trim(), title.Trim(), StringComparison.OrdinalIgnoreCase));
 
-    if (removed == 0)
-    {
-        Console.WriteLine("Нет такого элемента");
-        return false;
-    }
+            if (found == null)
+            {
+                return false;
+            }
 
-    Console.WriteLine($"Удалено: {removed}");
-    return true;
-}
+            items.Remove(found);
+            return true;
+        }
        public IReadOnlyList<ToDo> GetAll()
         {
             return items.Select(t => t ).ToList();
